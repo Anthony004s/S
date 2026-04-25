@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Te amo namoradinha 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --pink: #FF6B9D;
+    --rose: #FF4081;
+    --peach: #FFB3C6;
+    --cream: #FFF0F5;
+    --lilac: #E8B4D8;
+    --lavender: #F3E5F5;
+    --text: #5D2E46;
+    --soft: #FFD6E7;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(160deg, #FFF0F5 0%, #F8E1EF 40%, #EDD8F7 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--text);
+    position: relative;
+  }
+
+  .hearts-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .heart-float {
+    position: absolute;
+    font-size: 18px;
+    animation: floatUp linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 0 60px;
+  }
+
+  .header {
+    text-align: center;
+    padding: 40px 20px 20px;
+  }
+
+  .header-emoji {
+    font-size: 50px;
+    display: block;
+    animation: pulse 2s ease-in-out infinite;
+    margin-bottom: 10px;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+
+  .header h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 28px;
+    color: var(--rose);
+    text-shadow: 2px 2px 0 rgba(255,64,129,0.15);
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+
+  .header .subtitle {
+    font-size: 14px;
+    color: var(--pink);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .player-card {
+    margin: 10px 16px 20px;
+    background: rgba(255,255,255,0.85);
+    border-radius: 28px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(255,107,157,0.18), 0 2px 8px rgba(255,64,129,0.1);
+    border: 1px solid rgba(255,179,198,0.4);
+    backdrop-filter: blur(10px);
+  }
+
+  .album-art {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(135deg, #FF6B9D, #FF4081, #E040FB);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+    animation: albumGlow 3s ease-in-out infinite;
+    cursor: pointer;
+  }
+
+  @keyframes albumGlow {
+    0%, 100% { box-shadow: 0 4px 20px rgba(255,64,129,0.3); }
+    50% { box-shadow: 0 4px 40px rgba(255,64,129,0.6); }
+  }
+
+  .album-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    display: none;
+  }
+  .album-photo.loaded { display: block; }
+
+  .album-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    z-index: 2;
+    position: relative;
+    pointer-events: none;
+  }
+  .album-placeholder-icon { font-size: 44px; }
+  .album-placeholder-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.95);
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  .album-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.22);
+    border-radius: 20px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+  }
+  .album-art:hover .album-overlay { display: flex; }
+  .album-overlay-text {
+    font-size: 13px;
+    color: white;
+    font-weight: 700;
+    background: rgba(255,64,129,0.75);
+    padding: 7px 16px;
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+  }
+
+  .album-vinyl {
+    width: 76px;
+    height: 76px;
+    background: conic-gradient(from 0deg, #1a1a1a, #444, #1a1a1a, #333, #1a1a1a);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    z-index: 5;
+    animation: spin 4s linear infinite;
+    animation-play-state: paused;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.5);
+    border: 2px solid rgba(255,255,255,0.12);
+  }
+  .album-vinyl.playing { animation-play-state: running; }
+  .album-vinyl::before {
+    content: '';
+    position: absolute;
+    inset: 9px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+  .album-vinyl::after {
+    content: '';
+    width: 17px;
+    height: 17px;
+    background: radial-gradient(circle, #FF9EC0, #FF4081);
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: 0 0 8px rgba(255,64,129,0.7);
+  }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .song-info { text-align: center; margin-bottom: 16px; }
+  .song-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 18px;
+    color: var(--rose);
+    margin-bottom: 2px;
+  }
+  .song-artist { font-size: 13px; color: var(--pink); font-weight: 600; }
+
+  .progress-wrap { margin-bottom: 14px; }
+  .progress-bar {
+    width: 100%;
+    height: 6px;
+    background: var(--soft);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    margin-bottom: 6px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink), var(--rose));
+    border-radius: 10px;
+    width: 0%;
+    transition: width 0.5s linear;
+  }
+  .progress-times {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--pink);
+    font-weight: 600;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .btn-play {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink), var(--rose));
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 4px 16px rgba(255,64,129,0.4);
+    transition: transform 0.15s, box-shadow 0.15s;
+    color: white;
+  }
+  .btn-play:active { transform: scale(0.92); box-shadow: 0 2px 8px rgba(255,64,129,0.3); }
+
+  .btn-small {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 8px;
+    opacity: 0.6;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .btn-small:active { transform: scale(0.9); opacity: 1; }
+
+  .status-bar {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--pink);
+    font-weight: 600;
+    min-height: 18px;
+  }
+
+  .dance-floor {
+    margin: 0 16px 20px;
+    background: rgba(255,255,255,0.75);
+    border-radius: 28px;
+    padding: 20px 16px;
+    box-shadow: 0 4px 20px rgba(255,107,157,0.12);
+    border: 1px solid rgba(255,179,198,0.4);
+    backdrop-filter: blur(8px);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .dance-title {
+    text-align: center;
+    font-family: 'Pacifico', cursive;
+    font-size: 15px;
+    color: var(--rose);
+    margin-bottom: 16px;
+  }
+
+  .animals-row {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    height: 90px;
+    position: relative;
+  }
+
+  .animal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: default;
+    user-select: none;
+  }
+
+  .animal svg { width: 55px; height: 55px; }
+
+  .animal-name {
+    font-size: 10px;
+    color: var(--pink);
+    font-weight: 700;
+    margin-top: 4px;
+    letter-spacing: 0.3px;
+  }
+
+  .dance-idle .animal { animation: none; }
+
+  .dance-active .animal-0 { animation: dance-bounce 0.5s ease-in-out infinite alternate; }
+  .dance-active .animal-1 { animation: dance-sway 0.6s ease-in-out infinite alternate 0.1s; }
+  .dance-active .animal-2 { animation: dance-spin 0.7s ease-in-out infinite alternate 0.05s; }
+  .dance-active .animal-3 { animation: dance-bounce 0.55s ease-in-out infinite alternate 0.15s; }
+  .dance-active .animal-4 { animation: dance-sway 0.65s ease-in-out infinite alternate 0.2s; }
+
+  @keyframes dance-bounce {
+    0% { transform: translateY(0) rotate(-8deg); }
+    100% { transform: translateY(-18px) rotate(8deg); }
+  }
+  @keyframes dance-sway {
+    0% { transform: rotate(-12deg) translateY(0); }
+    100% { transform: rotate(12deg) translateY(-10px); }
+  }
+  @keyframes dance-spin {
+    0% { transform: scale(0.85) rotate(-10deg); }
+    100% { transform: scale(1.15) rotate(10deg); }
+  }
+
+  .confetti-dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: confettiFall 1.2s ease-in infinite;
+    opacity: 0;
+  }
+
+  @keyframes confettiFall {
+    0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(80px) rotate(360deg); opacity: 0; }
+  }
+
+  .lyrics-section { margin: 0 16px; }
+
+  .lyrics-header {
+    text-align: center;
+    font-family: 'Pacifico', cursive;
+    font-size: 18px;
+    color: var(--rose);
+    margin-bottom: 16px;
+  }
+
+  .lyrics-card {
+    background: rgba(255,255,255,0.85);
+    border-radius: 24px;
+    padding: 24px 20px;
+    box-shadow: 0 4px 20px rgba(255,107,157,0.12);
+    border: 1px solid rgba(255,179,198,0.4);
+    backdrop-filter: blur(8px);
+  }
+
+  .lyric-line {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text);
+    padding: 5px 10px;
+    border-radius: 10px;
+    margin-bottom: 2px;
+    transition: background 0.3s, color 0.3s, transform 0.2s;
+    cursor: default;
+  }
+
+  .lyric-line.active {
+    background: linear-gradient(135deg, rgba(255,107,157,0.2), rgba(255,64,129,0.12));
+    color: var(--rose);
+    font-weight: 700;
+    font-size: 16px;
+    transform: scale(1.03);
+    box-shadow: 0 2px 8px rgba(255,64,129,0.1);
+  }
+
+  .lyric-break { height: 14px; }
+
+  .message-card {
+    margin: 20px 16px 0;
+    background: linear-gradient(135deg, rgba(255,107,157,0.15), rgba(255,64,129,0.1));
+    border-radius: 24px;
+    padding: 22px 20px;
+    border: 1px solid rgba(255,107,157,0.3);
+    text-align: center;
+  }
+
+  .message-card p {
+    font-family: 'Pacifico', cursive;
+    font-size: 16px;
+    color: var(--rose);
+    line-height: 1.6;
+  }
+
+  .big-heart {
+    font-size: 40px;
+    display: block;
+    margin-top: 12px;
+    animation: heartbeat 1.2s ease-in-out infinite;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.25); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.2); }
+    70% { transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+
+<div class="hearts-bg" id="heartsBg"></div>
+
+<div class="container">
+
+  <div class="header">
+    <span class="header-emoji">🌸</span>
+    <h1>Chuva de Arroz</h1>
+    <div class="subtitle">♪ Essa é pra vc namorada ♪</div>
+  </div>
+
+  <div class="player-card">
+    <input type="file" id="photoInput" accept="image/*" style="display:none">
+    <div class="album-art" id="albumArt" onclick="document.getElementById('photoInput').click()">
+      <img class="album-photo" id="albumPhoto" alt="Nossa foto">
+      <div class="album-placeholder" id="albumPlaceholder">
+        <div class="album-placeholder-icon">📸</div>
+        <div class="album-placeholder-text">Toque aqui para colocar<br>uma foto nossa 💕</div>
+      </div>
+      <div class="album-overlay"><div class="album-overlay-text">✏️ Trocar foto</div></div>
+      <div class="album-vinyl" id="vinyl"></div>
+    </div>
+
+    <div class="song-info">
+      <div class="song-title">Chuva de Arroz</div>
+      <div class="song-artist">Luan Santana</div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-times">
+        <span id="timeElapsed">0:00</span>
+        <span id="timeDuration">3:06</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn-small" id="btnRestart" title="Reiniciar">⏮</button>
+      <button class="btn-play" id="btnPlay">▶</button>
+      <button class="btn-small" id="btnMute" title="Mudo">🔊</button>
+    </div>
+
+    <div class="status-bar" id="statusBar">Toque em ▶ para começar 🌸</div>
+  </div>
+
+  <div class="dance-floor">
+    <div class="dance-title">🎉 Pista de Dança 🎉</div>
+    <div class="animals-row dance-idle" id="danceFloor">
+
+      <div class="animal animal-0">
+        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="30" cy="38" rx="14" ry="12" fill="#FFD6E7"/>
+          <ellipse cx="30" cy="38" rx="14" ry="12" fill="url(#bunnyBody)"/>
+          <ellipse cx="30" cy="26" rx="9" ry="9" fill="#FFD6E7"/>
+          <ellipse cx="12" cy="12" rx="4" ry="11" fill="#FFD6E7" transform="rotate(-15 12 12)"/>
+          <ellipse cx="12" cy="12" rx="2" ry="8" fill="#FFB3C6" transform="rotate(-15 12 12)"/>
+          <ellipse cx="48" cy="12" rx="4" ry="11" fill="#FFD6E7" transform="rotate(15 48 12)"/>
+          <ellipse cx="48" cy="12" rx="2" ry="8" fill="#FFB3C6" transform="rotate(15 48 12)"/>
+          <circle cx="27" cy="26" r="2" fill="#FF6B9D"/>
+          <circle cx="33" cy="26" r="2" fill="#FF6B9D"/>
+          <ellipse cx="30" cy="30" rx="3" ry="2" fill="#FF9EC0"/>
+          <defs><linearGradient id="bunnyBody" x1="16" y1="26" x2="44" y2="50" gradientUnits="userSpaceOnUse"><stop stop-color="#FFD6E7"/><stop offset="1" stop-color="#FFB3C6"/></linearGradient></defs>
+        </svg>
+        <div class="animal-name">🐰 Fofinha</div>
+      </div>
+
+      <div class="animal animal-1">
+        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="30" cy="40" rx="14" ry="11" fill="#FFDEE9"/>
+          <ellipse cx="30" cy="28" rx="11" ry="11" fill="#FFDEE9"/>
+          <ellipse cx="17" cy="18" rx="6" ry="6" fill="#FFDEE9"/>
+          <ellipse cx="17" cy="18" rx="4" ry="4" fill="#FFB3C6"/>
+          <ellipse cx="43" cy="18" rx="6" ry="6" fill="#FFDEE9"/>
+          <ellipse cx="43" cy="18" rx="4" ry="4" fill="#FFB3C6"/>
+          <circle cx="26" cy="27" r="2.2" fill="#FF6B9D"/>
+          <circle cx="34" cy="27" r="2.2" fill="#FF6B9D"/>
+          <ellipse cx="30" cy="31" rx="4" ry="3" fill="#FFB3C6"/>
+          <ellipse cx="30" cy="32" rx="2" ry="1.5" fill="#FF6B9D"/>
+        </svg>
+        <div class="animal-name">🐻 Teddy</div>
+      </div>
+
+      <div class="animal animal-2">
+        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="30" cy="40" rx="13" ry="11" fill="#F8C8DC"/>
+          <ellipse cx="30" cy="27" rx="11" ry="11" fill="#F8C8DC"/>
+          <polygon points="16,18 10,4 22,14" fill="#F8C8DC"/>
+          <polygon points="18,16 12,5 22,13" fill="#FFB3C6"/>
+          <polygon points="44,18 50,4 38,14" fill="#F8C8DC"/>
+          <polygon points="42,16 48,5 38,13" fill="#FFB3C6"/>
+          <circle cx="26" cy="26" r="2.5" fill="#FF4081"/>
+          <circle cx="34" cy="26" r="2.5" fill="#FF4081"/>
+          <ellipse cx="30" cy="30" rx="3" ry="2" fill="#FF9EC0"/>
+          <line x1="18" y1="30" x2="28" y2="30" stroke="#FF9EC0" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="32" y1="30" x2="42" y2="30" stroke="#FF9EC0" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="20" y1="33" x2="28" y2="31" stroke="#FF9EC0" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="32" y1="31" x2="40" y2="33" stroke="#FF9EC0" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M22 50 Q30 45 38 50" stroke="#FF9EC0" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </svg>
+        <div class="animal-name">🐱 Gatinha</div>
+      </div>
+
+      <div class="animal animal-3">
+        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="30" cy="40" rx="14" ry="11" fill="#FFE0EC"/>
+          <ellipse cx="30" cy="28" rx="10" ry="10" fill="#FFE0EC"/>
+          <ellipse cx="14" cy="28" rx="4" ry="3" fill="#FFCC00" transform="rotate(-15 14 28)"/>
+          <circle cx="27" cy="26" r="2.2" fill="#FF6B9D"/>
+          <circle cx="33" cy="26" r="2.2" fill="#FF6B9D"/>
+          <path d="M18 36 Q30 30 42 36" stroke="#FFB3C6" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <ellipse cx="22" cy="50" rx="6" ry="3" fill="#FFCC00"/>
+          <ellipse cx="38" cy="50" rx="6" ry="3" fill="#FFCC00"/>
+        </svg>
+        <div class="animal-name">🐥 Pintinho</div>
+      </div>
+
+      <div class="animal animal-4">
+        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="30" cy="40" rx="14" ry="11" fill="white"/>
+          <ellipse cx="30" cy="27" rx="11" ry="11" fill="white"/>
+          <ellipse cx="17" cy="19" rx="6" ry="6" fill="#3D2B4F"/>
+          <ellipse cx="43" cy="19" rx="6" ry="6" fill="#3D2B4F"/>
+          <ellipse cx="24" cy="27" rx="4" ry="3" fill="#3D2B4F"/>
+          <ellipse cx="36" cy="27" rx="4" ry="3" fill="#3D2B4F"/>
+          <circle cx="26" cy="27" r="2" fill="white"/>
+          <circle cx="34" cy="27" r="2" fill="white"/>
+          <circle cx="26.5" cy="27.5" r="1.2" fill="#3D2B4F"/>
+          <circle cx="34.5" cy="27.5" r="1.2" fill="#3D2B4F"/>
+          <ellipse cx="30" cy="32" rx="3" ry="2" fill="#FFB3C6"/>
+          <path d="M26 34 Q30 37 34 34" stroke="#3D2B4F" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+        </svg>
+        <div class="animal-name">🐼 Pandinha</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="lyrics-section">
+    <div class="lyrics-header">🎵 Letra pra vc acompanhar 🎵</div>
+    <div class="lyrics-card" id="lyricsCard"></div>
+  </div>
+
+  <div class="message-card">
+    <p>Essa música é pra você,<br>que faz tão feliz... 🌸</p>
+    <span class="big-heart">💕</span>
+  </div>
+
+</div>
+
+<script>
+// ─── Floating hearts ───────────────────────────────────────────
+const heartsBg = document.getElementById('heartsBg');
+const heartEmojis = ['💕','💗','💓','💞','🌸','✨','💖','🌷'];
+for (let i = 0; i < 18; i++) {
+  const h = document.createElement('div');
+  h.className = 'heart-float';
+  h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+  h.style.left = Math.random() * 100 + '%';
+  h.style.animationDuration = (8 + Math.random() * 12) + 's';
+  h.style.animationDelay = (Math.random() * 15) + 's';
+  h.style.fontSize = (12 + Math.random() * 14) + 'px';
+  heartsBg.appendChild(h);
+}
+
+// ─── Lyrics data (sincronizado com ~3:06) ──────────────────────
+const lyrics = [
+  { t: 0,   text: "Não mudei de cidade, nem de telefone" },
+  { t: 5,   text: "Só escolhi ser feliz" },
+  { t: 9,   text: "É o mesmo endereço, o mesmo apartamento" },
+  { t: 14,  text: "Em frente à igreja matriz" },
+  { t: 18,  text: "" },
+  { t: 19,  text: "Por isso todo mundo passa" },
+  { t: 23,  text: "E quem nunca passou, vai passar" },
+  { t: 27,  text: "Já tô dizendo aos meus amigos" },
+  { t: 31,  text: "Calma que eu não vou pirar" },
+  { t: 35,  text: "Já pirei!" },
+  { t: 37,  text: "" },
+  { t: 38,  text: "Me apaixonei, perdidamente" },
+  { t: 43,  text: "E o que eu sei, é que daqui pra frente" },
+  { t: 48,  text: "" },
+  { t: 49,  text: "Vai ser nossa cidade, nosso telefone" },
+  { t: 54,  text: "Nosso endereço, nosso apartamento" },
+  { t: 59,  text: "Sabe aquela igreja?" },
+  { t: 62,  text: "Tô aqui na frente, imaginando chuva de arroz na gente!" },
+  { t: 68,  text: "" },
+  { t: 69,  text: "Não mudei de cidade, nem de telefone" },
+  { t: 74,  text: "Só escolhi ser feliz" },
+  { t: 78,  text: "É o mesmo endereço, o mesmo apartamento" },
+  { t: 83,  text: "Em frente a igreja matriz" },
+  { t: 87,  text: "" },
+  { t: 88,  text: "Por isso todo mundo passa" },
+  { t: 92,  text: "E quem nunca passou, vai passar" },
+  { t: 96,  text: "Já tô dizendo aos meus amigos" },
+  { t: 100, text: "Calma que eu não vou pirar" },
+  { t: 104, text: "Já pirei!" },
+  { t: 106, text: "" },
+  { t: 107, text: "Me apaixonei, perdidamente" },
+  { t: 112, text: "E o que eu sei, é que daqui pra frente" },
+  { t: 117, text: "" },
+  { t: 118, text: "Vai ser nossa cidade, nosso telefone" },
+  { t: 123, text: "Nosso endereço, nosso apartamento" },
+  { t: 128, text: "Sabe aquela igreja?" },
+  { t: 131, text: "Tô aqui na frente, imaginando chuvas" },
+  { t: 136, text: "" },
+  { t: 137, text: "Vai ser nossa cidade, nosso telefone" },
+  { t: 142, text: "Nosso endereço, nosso apartamento" },
+  { t: 147, text: "Sabe aquela igreja?" },
+  { t: 150, text: "Tô aqui na frente, imaginando chuva de arroz na gente! 💕" },
+];
+
+// ─── Build lyrics DOM ──────────────────────────────────────────
+const lyricsCard = document.getElementById('lyricsCard');
+lyrics.forEach((line, i) => {
+  if (line.text === "") {
+    const br = document.createElement('div');
+    br.className = 'lyric-break';
+    br.dataset.idx = i;
+    lyricsCard.appendChild(br);
+  } else {
+    const div = document.createElement('div');
+    div.className = 'lyric-line';
+    div.textContent = line.text;
+    div.dataset.idx = i;
+    lyricsCard.appendChild(div);
+  }
+});
+
+// ─── Audio & playback ──────────────────────────────────────────
+let audio = new Audio('LuanSantana_ChuvaDeArroz.mp3');
+audio.volume = 0.9;
+
+let isPlaying = false;
+let isMuted = false;
+let currentTime = 0;
+let duration = 186.5;
+let interval = null;
+let activeLyricIdx = -1;
+
+const btnPlay = document.getElementById('btnPlay');
+const btnMute = document.getElementById('btnMute');
+const btnRestart = document.getElementById('btnRestart');
+const progressFill = document.getElementById('progressFill');
+const timeElapsed = document.getElementById('timeElapsed');
+const timeDuration = document.getElementById('timeDuration');
+const statusBar = document.getElementById('statusBar');
+const vinyl = document.getElementById('vinyl');
+const danceFloor = document.getElementById('danceFloor');
+
+function fmtTime(s) {
+  const m = Math.floor(s / 60);
+  const sec = Math.floor(s % 60).toString().padStart(2, '0');
+  return m + ':' + sec;
+}
+
+timeDuration.textContent = fmtTime(duration);
+
+// Sync duration from real audio when loaded
+audio.addEventListener('loadedmetadata', () => {
+  duration = audio.duration;
+  timeDuration.textContent = fmtTime(duration);
+});
+
+audio.addEventListener('timeupdate', () => {
+  if (!isPlaying) return;
+  currentTime = audio.currentTime;
+  updateUI();
+});
+
+audio.addEventListener('ended', () => {
+  isPlaying = false;
+  btnPlay.textContent = '▶';
+  vinyl.classList.remove('playing');
+  danceFloor.className = 'animals-row dance-idle';
+  clearInterval(interval);
+  statusBar.textContent = '💕 Fim da música — te amo!';
+});
+
+function startSimulation() {
+  clearInterval(interval);
+  interval = setInterval(() => {
+    if (!isPlaying) return;
+    currentTime += 0.5;
+    if (currentTime >= duration) {
+      currentTime = duration;
+      isPlaying = false;
+      btnPlay.textContent = '▶';
+      vinyl.classList.remove('playing');
+      danceFloor.className = 'animals-row dance-idle';
+      clearInterval(interval);
+      statusBar.textContent = '💕 Fim da música — te amo!';
+      return;
+    }
+    updateUI();
+  }, 500);
+}
+
+function updateUI() {
+  const pct = (currentTime / duration) * 100;
+  progressFill.style.width = pct + '%';
+  timeElapsed.textContent = fmtTime(currentTime);
+  updateLyrics(currentTime);
+}
+
+function updateLyrics(t) {
+  let newIdx = -1;
+  for (let i = lyrics.length - 1; i >= 0; i--) {
+    if (lyrics[i].text !== "" && t >= lyrics[i].t) {
+      newIdx = i;
+      break;
+    }
+  }
+  if (newIdx === activeLyricIdx) return;
+  activeLyricIdx = newIdx;
+  document.querySelectorAll('.lyric-line').forEach(el => el.classList.remove('active'));
+  if (newIdx >= 0) {
+    const el = document.querySelector(`.lyric-line[data-idx="${newIdx}"]`);
+    if (el) {
+      el.classList.add('active');
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+}
+
+function togglePlay() {
+  if (!isPlaying) {
+    isPlaying = true;
+    btnPlay.textContent = '⏸';
+    vinyl.classList.add('playing');
+    danceFloor.className = 'animals-row dance-active';
+    statusBar.textContent = '🎶 Tocando... dança comigo! 💃';
+    const playPromise = audio.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        // Audio file not found — fall back to simulation only
+        startSimulation();
+      });
+    }
+  } else {
+    isPlaying = false;
+    btnPlay.textContent = '▶';
+    vinyl.classList.remove('playing');
+    danceFloor.className = 'animals-row dance-idle';
+    statusBar.textContent = '⏸ Pausado... volte logo! 🌸';
+    audio.pause();
+    clearInterval(interval);
+  }
+}
+
+function toggleMute() {
+  isMuted = !isMuted;
+  btnMute.textContent = isMuted ? '🔇' : '🔊';
+  audio.muted = isMuted;
+}
+
+function restartSong() {
+  currentTime = 0;
+  audio.currentTime = 0;
+  progressFill.style.width = '0%';
+  timeElapsed.textContent = '0:00';
+  activeLyricIdx = -1;
+  document.querySelectorAll('.lyric-line').forEach(el => el.classList.remove('active'));
+  if (!isPlaying) togglePlay();
+}
+
+btnPlay.addEventListener('click', togglePlay);
+btnMute.addEventListener('click', toggleMute);
+btnRestart.addEventListener('click', restartSong);
+
+document.getElementById('progressBar').addEventListener('click', function(e) {
+  const rect = this.getBoundingClientRect();
+  const pct = (e.clientX - rect.left) / rect.width;
+  currentTime = pct * duration;
+  audio.currentTime = currentTime;
+  updateUI();
+});
+
+// ─── Confetti ──────────────────────────────────────────────────
+const danceFloorEl = document.getElementById('danceFloor');
+const confettiColors = ['#FF6B9D','#FFB3C6','#FF4081','#E040FB','#FFCC00','#FF9EC0'];
+function spawnConfetti() {
+  if (!isPlaying) return;
+  const d = document.createElement('div');
+  d.className = 'confetti-dot';
+  d.style.left = Math.random() * 100 + '%';
+  d.style.top = '0';
+  d.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+  d.style.animationDelay = Math.random() * 0.5 + 's';
+  d.style.animationDuration = (0.8 + Math.random() * 0.8) + 's';
+  danceFloorEl.parentElement.appendChild(d);
+  setTimeout(() => d.remove(), 1600);
+}
+setInterval(() => { if (isPlaying) spawnConfetti(); }, 300);
+
+// ─── Photo upload ──────────────────────────────────────────────
+const photoInput = document.getElementById('photoInput');
+const albumPhoto = document.getElementById('albumPhoto');
+const albumPlaceholder = document.getElementById('albumPlaceholder');
+
+photoInput.addEventListener('change', function() {
+  const file = this.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    albumPhoto.src = e.target.result;
+    albumPhoto.classList.add('loaded');
+    albumPlaceholder.style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+});
+</script>
+</body>
+</html>
